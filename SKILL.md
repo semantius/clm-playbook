@@ -3,12 +3,13 @@ name: clm-playbook
 description: >-
   Build a free Contract Lifecycle Management (CLM) module on Semantius. Use
   for requests to build a CLM, contract management, contract renewal or
-  contract approval system, in any wording. Typical entities: Contract,
-  Counterparty, Department, Contract Template, Contract Approval, Contract
-  Signer, Counterparty Contact, Approval Rule, Contract Amendment, Contract
-  Renewal, Contract Request, Contract Version. Agent-first system of record:
-  entities, relationships, roles, permissions, rules and business logic, from
-  a data model driven by metadata.
+  contract approval system, in any wording. Typical entities: Contracts,
+  Counterparties, Departments, Contract Approvals, Contract Templates,
+  Contract Signers, Counterparty Contacts, Contract Renewals, Contract
+  Amendments, Contract Versions, Contract Requests, Contract Obligations,
+  Approval Rules. Agent-first system of record: entities, relationships,
+  roles, permissions, rules and business logic, from a data model driven by
+  metadata.
 ---
 
 # CLM Playbook
@@ -28,36 +29,36 @@ against the user's instance.
 
 **Core:**
 
-- Contract repository. Entities: Contract, Counterparty, Department. Enums:
-  Contract Type.
-- Contract templates. Entities: Contract Template. Enums: Contract Type.
+- Contract repository. Entities: Contracts, Counterparties, Departments.
+  Enums: Contract Type, Counterparty Type.
+- Contract approvals. Entities: Contract Approvals.
+- Contract templates. Entities: Contract Templates. Enums: Contract Type.
+- Contract signing. Entities: Contract Signers, Counterparties, Counterparty
+  Contacts.
 
 **Common:**
 
-- Contract approvals. Entities: Contract Approval.
-- Contract signing. Entities: Contract Signer, Counterparty Contact.
-- Approval rules. Entities: Approval Rule, Contract Approval, Department.
-  Enums: Contract Type.
-- Contract amendments. Entities: Contract Amendment.
-- Contract renewals. Entities: Contract Renewal.
-- Contract requests. Entities: Contract Request, Department. Enums: Contract
+- Contract renewals. Entities: Contract Renewals. Enums: Renewal Type.
+- Contract amendments. Entities: Contract Amendments.
+- Contract versions. Entities: Contract Versions.
+- Contract requests. Entities: Contract Requests, Counterparties,
+  Departments. Enums: Contract Type.
+- Contract obligations. Entities: Contract Obligations. Enums: Obligation
   Type.
-- Counterparty contacts. Entities: Counterparty Contact.
-- Draft versions. Entities: Contract Version.
+- Approval rules. Entities: Approval Rules, Contract Approvals, Departments.
+  Enums: Contract Type.
 
 **Also available:**
 
-- Contract key dates. Entities: Contract Key Date.
-- Related contracts. Entities: Contract Relationship.
-- Contract tags. Entities: Contract Tag.
-- Approval chains. Entities: Approval Rule, Approval Rule Step, Contract
-  Approval, Department.
-- Clause library. Entities: Clause. Enums: Clause Category.
-- Own legal entities. Entities: Legal Entity.
-- Request questions by contract type. Entities: Request Answer, Request
-  Question, Contract Request.
-- Clause tracking per contract. Entities: Contract Clause. Enums: Clause
-  Category.
+- Clause library. Entities: Clauses. Enums: Clause Category.
+- Legal entities. Entities: Legal Entities.
+- Contract relationships. Entities: Contract Relationships. Enums:
+  Relationship Type.
+- Contract clauses. Entities: Contract Clauses. Enums: Clause Category.
+- Contract key dates. Entities: Contract Key Dates.
+- Insurance certificates. Entities: Insurance Certificates, Counterparties.
+  Enums: Compliance Document Type.
+- Contract tags. Entities: Contract Tags, Tagged Contracts.
 
 **On request:**
 
@@ -66,27 +67,37 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Contract team. Entities: Contract Team Member.
-- Contract obligations. Entities: Contract Obligation.
-- Counterparty compliance documents. Entities: Compliance Document.
-- Contract line items. Entities: Contract Line Item.
-- Contract termination. Entities: Contract Termination.
-- Contracts with several parties. Entities: Contract Party.
-- Fallback clauses. Entities: Clause, Fallback Clause.
-- Negotiation playbooks. Entities: Negotiation Playbook, Playbook
-  Position.
-- Payment schedule. Entities: Contract Payment.
-- Signing authority. Entities: Signing Authority.
-- Templates built from clauses. Entities: Clause, Contract Template,
-  Template Clause.
-- Contract notices. Entities: Contract Notice, Counterparty Contact.
-- Contract risks. Entities: Contract Risk.
-- Recurring obligations. Entities: Contract Obligation, Obligation
-  Occurrence.
-- Related counterparties. Entities: Counterparty Relationship.
-- Retention rules. Entities: Retention Rule.
-- Service levels. Entities: Service Level, Service Level Result.
-- Legal holds. Entities: Legal Hold, Legal Hold Contract.
+- Contract teams. Entities: Contract Team Members.
+- Signing authorities. Entities: Signing Authorities.
+- Contract terminations. Entities: Contract Terminations.
+- Contract line items. Entities: Contract Line Items.
+- Contract parties. Entities: Contract Parties, Counterparties.
+- Template questions. Entities: Contract Templates, Template Questions.
+- Contract risks. Entities: Contract Risks.
+- Negotiation playbook. Entities: Playbook Positions.
+- Payment schedules. Entities: Scheduled Payments.
+- Recurring obligations. Entities: Contract Obligations, Obligation Due
+  Dates.
+- Playbook review. Entities: Playbook Positions, Review Findings.
+- Request forms. Entities: Contract Requests, Request Answers, Request
+  Questions.
+- Retention rules. Entities: Retention Rules.
+- Contract notices. Entities: Contract Notices.
+- Fallback clauses. Entities: Clauses, Fallback Clauses.
+- Request routing rules. Entities: Contract Requests, Departments, Request
+  Routing Rules.
+- Template clauses. Entities: Clauses, Contract Templates, Template
+  Clauses.
+- Approval delegation. Entities: Approval Delegations, Contract Approvals.
+- Contract payments. Entities: Contract Payments.
+- Service level tracking. Entities: Service Level Results, Service Levels.
+- Negotiation issues. Entities: Negotiation Issues.
+- Online agreements. Entities: Online Acceptances, Online Agreements.
+- Contract disputes. Entities: Contract Disputes.
+- Counterparty relationships. Entities: Counterparty Relationships.
+- Legal holds. Entities: Held Contracts, Legal Holds.
+- Playbooks per contract type. Entities: Contract Playbooks, Playbook
+  Positions.
 
 **Related domains:**
 
@@ -95,34 +106,71 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Electronic Signature
-- Customer Relationship Management
-- Procurement (Department, Legal Entity)
-- Accounting and Billing (Department, Legal Entity)
-- Third-Party Risk Management
+- Customer Relationship Management (Counterparties)
+- Procurement (Counterparties, Departments, Legal Entities)
+- Vendor Risk Management (Counterparties)
+- Accounting (Counterparties, Departments, Legal Entities)
 - Legal Matter Management
-- Online Terms Acceptance
 
-Similar products: Concord, Ironclad, Juro, LinkSquares, SpotDraft, Agiloft,
-Docusign CLM, ContractSafe.
+Similar products: Concord, Ironclad, LinkSquares, Juro, Agiloft,
+ContractSafe, SpotDraft, Docusign CLM.
 
 **Notes (modeling facts the build applies):**
 
-- Counterparty has a field for its kind, such as customer, supplier or
-  partner.
-- Contract keeps the final signed document and the date it was signed
-  (electronic signature law).
-- Contract records the date until which it must be kept (tax, health
-  privacy, federal contractor and sanctions rules).
-- Contract records whether it must be preserved for a lawsuit (federal
-  litigation rules).
-- Contract records whether personal or health data is shared under it and
-  whether the required privacy terms are in it (California and health
-  privacy law).
-- Contract records whether it must be filed as a material contract
-  (securities law).
-- Counterparty records the date and result of its last sanctions check
-  (sanctions rules).
+- Counterparty Contacts hold everyone at the counterparty who negotiates,
+  signs or receives notices, not only the signers.
+- Contracts hold the signed document as a file (ESIGN Act).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Electronic signature (Contract Signers, Contracts): Send the contract to
+  an electronic signature service and bring back the signed document and
+  signing dates.
+- Contract documents from templates (Contract Templates, Contracts): Fill
+  a template with the contract's data and produce the finished document.
+- Contract data extraction (Contracts, Counterparties): Read an uploaded
+  contract with AI and fill in its parties, dates, value and terms.
+- Document editing and redlining (Contract Versions): Edit and compare
+  contract text with tracked changes in an online editor or in Microsoft
+  Word, and save it as a version.
+- CRM exchange (Contract Requests, Contracts, Counterparties): Take
+  customer and deal facts from the CRM and send contract status and dates
+  back.
+- Automatic renewal and expiration (Contract Renewals, Contracts): Move an
+  automatically renewing contract into its next term on the renewal date
+  when nobody gave notice.
+- Text search in scanned contracts (Contracts): Turn scanned contracts
+  into text so that a search finds words inside them.
+- AI review against the playbook (Contract Versions, Playbook Positions):
+  Compare the other side's document with the negotiation positions and
+  suggest changes.
+- Contract requests from email or chat (Contract Requests): Take requests
+  and approval decisions from a team chat tool.
+- Cloud storage connection (Contracts): Copy contract files to or from a
+  cloud storage service such as Google Drive or SharePoint.
+- Questions answered from contract text (Contracts): Answer a question in
+  plain words by reading the contract files and show where the answer comes
+  from.
+- Purchasing or accounting connection (Contracts, Counterparties):
+  Exchange suppliers and contract terms with the purchasing or accounting
+  system.
+- Calendar connection (Contracts): Put expiration and notice dates into
+  people's own calendars.
+- Bulk contract sending (Contract Templates): Create and send one template
+  to many recipients from a spreadsheet.
+- HR system connection for offer letters (Contract Templates, Contracts):
+  Take candidate data from the recruiting system and create the offer letter
+  from it.
+- Website acceptance capture (Online Acceptances, Online Agreements): Show
+  online terms on a website and record each acceptance.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -196,18 +244,17 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Contract team, Contract obligations, Counterparty compliance documents,
-   Contract line items, Contract termination and 13 more. Just ask if you
-   want to see the full list." This is information, not a question.
+   Contract teams, Signing authorities, Contract terminations, Contract line
+   items, Contract parties and 21 more. Just ask if you want to see the full
+   list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Contract approvals, Contract
-   signing, Approval rules, Contract amendments, Contract renewals, Contract
-   requests, Counterparty contacts, Draft versions), and apply any feature
-   choices already named in the request. Also available features (Contract
-   key dates, Related contracts, Contract tags, Approval chains, Clause
-   library, Own legal entities, Request questions by contract type, Clause
-   tracking per contract) are included only when the request or
+   core features and the common features (Contract renewals, Contract
+   amendments, Contract versions, Contract requests, Contract obligations,
+   Approval rules), and apply any feature choices already named in the
+   request. Also available features (Clause library, Legal entities,
+   Contract relationships, Contract clauses, Contract key dates, Insurance
+   certificates, Contract tags) are included only when the request or
    questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
@@ -243,3 +290,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `clm-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

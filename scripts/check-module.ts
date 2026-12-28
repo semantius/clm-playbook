@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Contract Lifecycle Management";
 const MODULE_SLUG = "clm";
-const KEY_ENTITIES: string[] = ["Contract","Counterparty","Department","Contract Template","Contract Approval","Contract Signer","Counterparty Contact","Approval Rule","Contract Amendment","Contract Renewal","Contract Request","Contract Version","Contract Key Date","Contract Relationship","Contract Tag","Approval Rule Step","Clause","Legal Entity","Request Answer","Request Question","Contract Clause"];
+const KEY_ENTITIES: string[] = ["Contracts","Counterparties","Departments","Contract Approvals","Contract Templates","Contract Signers","Counterparty Contacts","Contract Renewals","Contract Amendments","Contract Versions","Contract Requests","Contract Obligations","Approval Rules","Clauses","Legal Entities","Contract Relationships","Contract Clauses","Contract Key Dates","Insurance Certificates","Contract Tags","Tagged Contracts"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

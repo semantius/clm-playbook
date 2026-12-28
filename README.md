@@ -1,8 +1,8 @@
 # CLM Playbook
 
 Free Contract Lifecycle Management (CLM) playbook skill: give it to Meta
-Muse, Grok Bot or Claude Code and your agent builds it for you: Contract,
-Counterparty, Department, Contract Template, and more.
+Muse, Grok Bot or Claude Code and your agent builds it for you: Contracts,
+Counterparties, Departments, Contract Approvals, and more.
 
 Draft, negotiate, sign, and track every contract from first draft through
 renewal in one place. Your agent builds it as a module on
@@ -14,18 +14,18 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Contract Lifecycle Management module. The common setup includes
-Contract repository, Contract templates, Contract approvals, Contract
-signing, Approval rules, Contract amendments, Contract renewals, Contract
-requests, Counterparty contacts, Draft versions.
+Contract repository, Contract approvals, Contract templates, Contract
+signing, Contract renewals, Contract amendments, Contract versions, Contract
+requests, Contract obligations, Approval rules.
 
-Common setup entities: Contract, Counterparty, Department, Contract
-Template, Contract Approval, Contract Signer, Counterparty Contact, Approval
-Rule, Contract Amendment, Contract Renewal, Contract Request, Contract
-Version.
+Common setup entities: Contracts, Counterparties, Departments, Contract
+Approvals, Contract Templates, Contract Signers, Counterparty Contacts,
+Contract Renewals, Contract Amendments, Contract Versions, Contract
+Requests, Contract Obligations, Approval Rules.
 
-Also available in the questionnaire: Contract key dates, Related contracts,
-Contract tags, Approval chains, Clause library, Own legal entities, Request
-questions by contract type, Clause tracking per contract.
+Also available in the questionnaire: Clause library, Legal entities,
+Contract relationships, Contract clauses, Contract key dates, Insurance
+certificates, Contract tags.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
