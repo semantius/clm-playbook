@@ -1,9 +1,9 @@
 ---
 name: clm-playbook
 description: >-
-  Build a free Contract Lifecycle Management (CLM) module on Semantius. Use
-  for requests to build a CLM, contract management, contract renewal or
-  contract approval system, in any wording. Typical entities: Contracts,
+  Build a free Contract Lifecycle Management (CLM) module on Semantius. Also
+  use for requests to build contract management, contract renewal or contract
+  approval systems, in any wording. Typical entities: Contracts,
   Counterparties, Departments, Contract Approvals, Contract Templates,
   Contract Signers, Counterparty Contacts, Contract Renewals, Contract
   Amendments, Contract Versions, Contract Requests, Contract Obligations,
@@ -29,36 +29,59 @@ against the user's instance.
 
 **Core:**
 
-- Contract repository. Entities: Contracts, Counterparties, Departments.
-  Enums: Contract Type, Counterparty Type.
-- Contract approvals. Entities: Contract Approvals.
-- Contract templates. Entities: Contract Templates. Enums: Contract Type.
-- Contract signing. Entities: Contract Signers, Counterparties, Counterparty
+- Contract repository. Keep every contract in one place with its
+  counterparty, type, department, owner, dates, value and status. Entities:
+  Contracts, Counterparties, Departments. Enums: Contract Type, Counterparty
+  Type.
+- Contract approvals. Ask the right people for approval before signature and
+  keep each decision with its date. Entities: Contract Approvals.
+- Contract templates. Keep the approved standard contracts and start new
+  contracts from them. Entities: Contract Templates. Enums: Contract Type.
+- Contract signing. Record who signs for each side, in which order, and when
+  each one signed. Entities: Contract Signers, Counterparties, Counterparty
   Contacts.
 
 **Common:**
 
-- Contract renewals. Entities: Contract Renewals. Enums: Renewal Type.
-- Contract amendments. Entities: Contract Amendments.
-- Contract versions. Entities: Contract Versions.
-- Contract requests. Entities: Contract Requests, Counterparties,
-  Departments. Enums: Contract Type.
-- Contract obligations. Entities: Contract Obligations. Enums: Obligation
-  Type.
-- Approval rules. Entities: Approval Rules, Contract Approvals, Departments.
+- Contract renewals. Prepare and record the decision to renew, renegotiate
+  or let a contract end, before its notice deadline. Entities: Contract
+  Renewals. Enums: Renewal Type.
+- Contract amendments. Record every agreed change to a signed contract, with
+  its date and what it changes. Entities: Contract Amendments.
+- Contract versions. Keep each draft that goes back and forth in
+  negotiation, with who sent it, when, and what changed. Entities: Contract
+  Versions.
+- Contract requests. Let colleagues ask for a contract with the facts
+  needed, and sort and assign the requests. Entities: Contract Requests,
+  Counterparties, Departments. Enums: Contract Type.
+- Contract obligations. List what each side must do under a contract, who is
+  responsible and by when, and check it off. Entities: Contract Obligations.
+  Enums: Obligation Type.
+- Approval rules. Set once who must approve which contracts, by type, value
+  or department. Entities: Approval Rules, Contract Approvals, Departments.
   Enums: Contract Type.
 
 **Also available:**
 
-- Clause library. Entities: Clauses. Enums: Clause Category.
-- Legal entities. Entities: Legal Entities.
-- Contract relationships. Entities: Contract Relationships. Enums:
-  Relationship Type.
-- Contract clauses. Entities: Contract Clauses. Enums: Clause Category.
-- Contract key dates. Entities: Contract Key Dates.
-- Insurance certificates. Entities: Insurance Certificates, Counterparties.
-  Enums: Compliance Document Type.
-- Contract tags. Entities: Contract Tags, Tagged Contracts.
+- Clause library. Keep approved wording for single clauses to reuse in any
+  contract. Entities: Clauses. Enums: Clause Category.
+- Legal entities. Record which of the organization's own companies is the
+  party to each contract. Entities: Legal Entities.
+- Contract relationships. Link contracts with each other and say how, such
+  as order under a master agreement, replacement or supporting document.
+  Entities: Contract Relationships. Enums: Relationship Type.
+- Contract clauses. Record what a contract says on important points, such as
+  liability, data protection or notice, and where it differs from the
+  standard. Entities: Contract Clauses. Enums: Clause Category.
+- Contract key dates. Follow any number of dates per contract beyond start,
+  end and notice, such as a price increase, an option or the end of
+  confidentiality, each with a responsible person. Entities: Contract Key
+  Dates.
+- Insurance certificates. Collect the insurance certificates, tax forms and
+  similar proofs a contract asks for, and watch when they expire. Entities:
+  Insurance Certificates, Counterparties. Enums: Compliance Document Type.
+- Contract tags. Put free labels on contracts to group and find them.
+  Entities: Contract Tags, Tagged Contracts.
 
 **On request:**
 
@@ -259,15 +282,15 @@ up front.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
-   List the common features with the entities each holds, say "We recommend
-   including all of these" and ask whether the user wants them all. The
-   reply is "all", "none" or the features the user wants. After the answer,
-   list the also available features the same way, without a recommendation,
-   and ask "Do you want any of these too?" The reply is "none", "all" or the
-   features the user wants. With one feature in a list, ask in the singular.
-   An included feature brings all its entities and enums. A feature that is
-   not included brings none of them. An entity that an included feature also
-   has is still built.
+   List the common features, each with what it does and the entities it
+   holds, say "We recommend including all of these" and ask whether the user
+   wants them all. The reply is "all", "none" or the features the user
+   wants. After the answer, list the also available features the same way,
+   without a recommendation, and ask "Do you want any of these too?" The
+   reply is "none", "all" or the features the user wants. With one feature
+   in a list, ask in the singular. An included feature brings all its
+   entities and enums. A feature that is not included brings none of them.
+   An entity that an included feature also has is still built.
 
    After the questionnaire or the common setup, do not ask a second scope
    question.
